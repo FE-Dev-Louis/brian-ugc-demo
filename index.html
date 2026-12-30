@@ -186,6 +186,7 @@ background:linear-gradient(#efeae2 55%,rgba(239,234,226,0))}
 .hi .ac{width:58px;height:58px;border-radius:50%;margin:0 auto 6px;display:grid;place-items:center;background:#fff}
 .hi .wb{position:absolute;right:-2px;bottom:-2px;width:24px;height:24px;border-radius:50%;background:#25D366;border:2px solid #f2f2f7;display:grid;place-items:center}
 .hi .wb.ad{background:#0a84ff}
+.sx{font-weight:500;opacity:.62;white-space:nowrap}
 @media(prefers-reduced-motion:reduce){.scr,.sheet,.pop,.alert{transition:none}}
 body.fullp #sim{background:#fff}body.fullp .exit,body.fullp .sb,body.fullp .isl{display:none}
 body.fullp .phone{width:100%;height:100%;border-radius:0;box-shadow:none;transform:none!important}
@@ -390,14 +391,14 @@ const SCROLL=['It’s literally Spotify Wrapped, but for our chat.','Wait, it co
 const APPLE=/iPhone|iPod/.test(navigator.userAgent)&&!navigator.standalone;
 function brand(){return `<div class="brand"><img src="img/lbc.jpg" alt=""><div><b>Let Brian Cook The Chat</b><span>${DOM}</span></div></div>`}
 function home(){
-  const g=(t,l)=>`<h2 class="gh2">${t}</h2><div class="grid">${l.map(f=>`<button class="card" data-n="${f.n}"><img src="${f.avatar}" alt=""><div class="t"><b>${esc(f.contact)}</b><small>Folder ${f.n}</small></div></button>`).join('')}</div>`;
+  const g=(t,l)=>`<h2 class="gh2">${t}</h2><div class="grid">${l.map(f=>`<button class="card" data-n="${f.n}"><img src="${f.avatar}" alt=""><div class="t"><b>${esc(f.contact)}${sexOf(f)}</b><small>Folder ${f.n}</small></div></button>`).join('')}</div>`;
   $('hub').innerHTML=brand()+`<h1>Pick a chat to film</h1><p class="lead">Each one is a fake WhatsApp chat with its Brian report, ready to film. Take the one you like.</p>`+g('With an ex',D.filter(f=>!f.group))+g('Group chat with friends',D.filter(f=>f.group));
   $('hub').querySelectorAll('.card').forEach(b=>b.onclick=()=>location.hash='ugc-'+b.dataset.n);
 }
 function folder(f){
   const who=f.group?'the group name':f.she?'her name':'his name';
   $('hub').innerHTML=`<a class="back" href="#">← All chats</a>`+brand()+`<div class="fp">
-   <div class="who"><img src="${f.avatar}" alt=""><div><h1>${esc(f.contact)}</h1><p>${f.group?'Group chat':'Chat with an ex'} · folder ${f.n}</p></div></div>
+   <div class="who"><img src="${f.avatar}" alt=""><div><h1>${esc(f.contact)}${sexOf(f)}</h1><p>${f.group?'Group chat':'Chat with an ex'} · folder ${f.n}</p></div></div>
    <section class="st"><i>1</i><div><h2>Open the report first</h2><p>It opens in a new tab. Leave it open, you will film it at the end.</p>
     <a class="btn bigb repb" href="${esc(f.report.url)}" target="_blank" rel="noopener">Open the Brian report</a><p class="hint">${esc(f.report.title)}</p></div></section>
    ${APPLE?`<section class="st"><i>2</i><div><h2>Hide the address bar</h2><p>In Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>. Open the new <b>Brian demo</b> icon and pick this same chat. The fake WhatsApp is now full screen.</p></div></section>`:''}
@@ -428,6 +429,8 @@ function fit(){const p=$('phone'),w=Math.max(innerWidth,document.documentElement
 addEventListener('resize',fit);fit();   // classe ipad posée dès le chargement : pas de feuille d'export qui clignote au lancement
 $('sbi').innerHTML=`<svg width="18" height="12" viewBox="0 0 18 12" fill="#111"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="#111"><path d="M8 11.5L5.6 9a3.4 3.4 0 0 1 4.8 0z"/><path d="M2.6 6.2a7.6 7.6 0 0 1 10.8 0l-1.6 1.6a5.4 5.4 0 0 0-7.6 0z"/><path d="M0 3.4a11.3 11.3 0 0 1 16 0l-1.6 1.6a9 9 0 0 0-12.8 0z"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="#999"/><rect x="2" y="2" width="16" height="9" rx="2" fill="#111"/><rect x="24.5" y="4.5" width="1.6" height="4" rx=".8" fill="#999"/></svg>`;
 function short(c){return c.replace(/\s*\(.*$/,'')}
+// Folder titles only: says whether the ex is a man or a woman. Never shown in the fake chat.
+function sexOf(f){return f.group?'':` <span class="sx">(${f.she?'woman':'man'})</span>`}
 function lastPrev(f){const ms=f.chat.filter(m=>!m.day);const l=ms[ms.length-1];return {t:l.time,p:(f.group&&l.from?l.from+': ':'')+(l.link?'🔗 '+l.text:l.text),me:l.me}}
 const AVR=(f,cls='av')=>f.avatar?`<img class="${cls}" src="${f.avatar}" alt="">`:GRP('#e3ecf9','#5b8ad8');
 const MC=(f,n)=>((f.members||[]).find(x=>x.name===n)||{c:'#1f7aec'}).c;
